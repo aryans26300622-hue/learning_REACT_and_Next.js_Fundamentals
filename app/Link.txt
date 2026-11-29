@@ -1,0 +1,13 @@
+<Link> component (jaise React Router ya Next.js mein) par click karte hain, toh page poora reload hue bina sirf browser ke andar hi URL aur screen ka content badal jata hai (jise Client-Side Routing kehte hain).
+
+Aisa kyu hota hai? (Why it does this)
+
+• Fast User Experience: Normal HTML <a> tag poora naya page server se mangwata hai, jisse screen white hoti hai aur time lagta hai. <Link> sirf zaroori hissa update karta hai, jisse navigation turant (instant) aur smooth lagti hai.
+• State Preservation: Page reload na hone ki wajah se app ka data (jaise user login status, shopping cart items, ya form mein likha data) delete nahi hota aur memory mein bana rehta hai.
+• Kam Server Load: Browser har click par poori HTML, CSS, aur JavaScript files dobara download nahi karta, jisse server par load kam padta hai aur internet data bhi bachta hai.
+
+Ye kaam kaise karta hai?
+
+1. <Link> default browser reload (event.preventDefault()) ko rok deta hai.
+2. Browser ki History API ka use karke address bar ka URL badal deta hai.
+3. Purane component ko hatakar naye URL wala component screen par dikha deta hai.

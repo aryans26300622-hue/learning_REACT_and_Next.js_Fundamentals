@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+// import Link from "next/link";
+
+//components 
+import Navbar from "./components/navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +27,35 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+{/*1st way: This another way how you can get and show components that have to be shown on every single page of the application, you simply import the components from else where in the app file-system.*/}
+      <Navbar />
+    
+
+
+{/*2nd way: This how you directly make a nav bar(or any component) directly in the layout.tsx which you want to show in all the pages additionally you can also import the components if you have made some inside a component folder */}
+{/* Hum yaha ek nav bar banae wale hai jo ki app folder ke sare pages me dikhai dega. */}
+        {/* <nav style={{background: ''}}>
+          <h1>Random App</h1>
+          {/*Link ke andar href attribute mai tumhe us page ka path dena hoga jaha tumhe navigate karna hai. */}
+          {/*Link component browser side navigation provide karta hai jisse page reload nahi hota aur page fast load hota hai. */}
+          {/*<Link href='/'>HOME PAGE</Link><br/>*/} {/*Humne yaha LINK component ka use kiya hai jo hume Home page directly jane ke kaam aa raha hai.Humne yaha home page ka path diya hai jisse hum home page par navigate kar pa rahe hai. */}
+          {/*<Link href='/about'>ABOUT PAGE </Link><br/>*/}{/*Humne yaha LINK component ka use kiya hai jo hume About page directly jane ke kaam aa raha hai. humne yaha about page ka path diya hai jisse hum about page par navigate kar pa rahe hai. */}
+          {/*<Link href='/about/info'>INFO PAGE</Link><br/>*/}{/*Humne yaha LINK component ka use kiya hai jo hume Info page directly jane ke kaam aa raha hai. humne yaha info page ka path diya hai jisse hum info page par navigate kar pa rahe hai. */}
+        {/*</nav> */}
+        
+        
+        
+        {children}</body>
     </html>
   );
 }
+
+//Anything that is written in the layout.tsx file will be applied to all the pages in the app folder. 
+//The layout.tsx file is a special file in Next.js that allows you to define a common layout for your application. 
+//This can include things like headers, footers, and navigation menus that you want to appear on every page. 
+//By using a layout, you can avoid repeating the same code on multiple pages and make your application more maintainable.
+//Hum yaha ek nav bar banae wale hai jo ki app folder ke sare pages me dikhai dega.
+//Then the nav will have LINK component(yeh anchor tag ki tarha kaam j=karte hai par unse zyada functionality provide karte hai) which will be used to navigate to the other pages in the app folder.
+// Ya toh tum nav bar directly layout.tsx mai banao, 
+// Ya tum yeh bhi kar sakte ho ki nav bar ko alag se ek component bana lo(in the Components folder) aur usko layout.tsx file me import karke use kar lo.
